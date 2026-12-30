@@ -14,7 +14,9 @@
       });
 
       qemu_kvm = prev.qemu_kvm.override {
-        virglrenderer = final.virglrenderer;
+	  virglSupport = true;
+	  openGLSupport = true;
+	  virglrenderer = final.virglrenderer;
       };
     })
   ];
@@ -25,7 +27,8 @@
   };
 
   programs.virt-manager.enable = true;
-
+  virtualisation.libvirtd.enable = true;
+  virtualisation.spiceUSBRedirection.enable = true;   
   users.users.nixos.extraGroups = [
     "kvm"
   ];
