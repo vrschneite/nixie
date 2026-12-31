@@ -4,7 +4,6 @@
 }:
 
 {
-
   nixpkgs.overlays = [
     (final: prev: {
       virglrenderer = prev.virglrenderer.overrideAttrs (old: {
@@ -13,10 +12,22 @@
         ];
       });
 
+      crosvm = prev.crosvm.overrideAttrs (old: {
+        buildFeatures = (old.buildFeatures or [ ]) ++ [
+          "x"
+          "virgl_renderer_next"
+        ];
+        buildInputs = (old.buildInputs or [ ]) ++ [
+          final.libX11
+          final.libxcb
+          final.libxkbcommon
+        ];
+      });
+
       qemu_kvm = prev.qemu_kvm.override {
-	  virglSupport = true;
-	  openGLSupport = true;
-	  virglrenderer = final.virglrenderer;
+        virglSupport = true;
+        openGLSupport = true;
+        virglrenderer = final.virglrenderer;
       };
     })
   ];
@@ -28,12 +39,11 @@
 
   programs.virt-manager.enable = true;
   virtualisation.libvirtd.enable = true;
-  virtualisation.spiceUSBRedirection.enable = true;   
-  users.users.nixos.extraGroups = [
-    "kvm"
-  ];
+  virtualisation.spiceUSBRedirection.enable = true;
+  users.users.nixos.extraGroups = [ "kvm" ];
 
   environment.systemPackages = with pkgs; [
     qemu_kvm
+    crosvm
   ];
 }

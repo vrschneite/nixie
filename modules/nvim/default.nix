@@ -7,7 +7,6 @@
     sideloadInitLua = true;
 
     extraPackages = with pkgs; [
-      git
       curl
       wget
       gcc
@@ -22,24 +21,25 @@
       stylua
       nixd
       nil
-      rust-analyzer
       nixfmt
 
       # Other
       sqlite
       jq
       tmux
+      # Fonts
     ];
     extraConfig = ''
       let g:sqlite_clib_path = "${pkgs.sqlite.out}/lib/libsqlite3.so"
     '';
     viAlias = true;
     vimAlias = true;
+
   };
 
   fonts.fontconfig.enable = true;
 
   xdg.configFile."nvim" = {
-    source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/home-manager/modules/nvim";
+    source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/modules/nvim";
   };
 }

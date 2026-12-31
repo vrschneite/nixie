@@ -56,6 +56,17 @@ in
         User = "git";
         IdentityFile = "~/.ssh/gl";
       };
+      "vm-g-nixos-super" = {
+        HostName = "localhost";
+        User = "nixos-super";
+        Port = 2222;
+      };
+
+      "vm-g-nixos" = {
+        HostName = "localhost";
+        User = "nixos";
+        Port = 2222;
+      };
     };
   };
 }
