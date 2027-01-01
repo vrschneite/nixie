@@ -48,17 +48,17 @@ do
 
 	vim.o.confirm = true
 
-	-- vim.g.clipboard = {
-	--   name = 'OSC 52',
-	--   copy = {
-	--     ['+'] = require('vim.ui.clipboard.osc52').copy '+',
-	--     ['*'] = require('vim.ui.clipboard.osc52').copy '*',
-	--   },
-	--   paste = {
-	--     ['+'] = require('vim.ui.clipboard.osc52').paste '+',
-	--     ['*'] = require('vim.ui.clipboard.osc52').paste '*',
-	--   },
-	-- }
+	vim.g.clipboard = {
+		name = "OSC 52",
+		copy = {
+			["+"] = require("vim.ui.clipboard.osc52").copy("+"),
+			["*"] = require("vim.ui.clipboard.osc52").copy("*"),
+		},
+		paste = {
+			["+"] = require("vim.ui.clipboard.osc52").paste("+"),
+			["*"] = require("vim.ui.clipboard.osc52").paste("*"),
+		},
+	}
 
 	vim.schedule(function()
 		vim.o.clipboard = "unnamedplus"
@@ -171,7 +171,7 @@ do
 end
 
 require("core.plugins")
--- require 'core.extra'
+require("core.extra")
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
