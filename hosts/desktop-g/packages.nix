@@ -9,7 +9,7 @@
     wget
     sbctl
     librewolf
-    passt 
+    passt
   ];
 
   services.flatpak.enable = true;

@@ -1,11 +1,10 @@
 { config, pkgs, ... }:
 {
-  imports =
-    [ 
-      /etc/nixos/hardware-configuration.nix
-      ./packages.nix
-      ./virt.nix
-    ];
+  imports = [
+    /etc/nixos/hardware-configuration.nix
+    ./packages.nix
+    ./virt.nix
+  ];
 
   boot.loader.limine.enable = true;
   boot.loader.limine.secureBoot.enable = true;
@@ -21,16 +20,21 @@
     acceptThresholdPercent = 90;
   };
 
-  swapDevices = [{
-    device = "/var/lib/swapfile";
-    size = 8*1024; # 16 GiB
-  }];
+  swapDevices = [
+    {
+      device = "/var/lib/swapfile";
+      size = 8 * 1024; # 16 GiB
+    }
+  ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];   
- 
+  nix.settings.experimental-features = [
+    "nix-command"
+    "flakes"
+  ];
+
   networking.hostName = "station"; # Define your hostname.
   networking.networkmanager.enable = true;
-  
+
   # Security
   security.sudo.execWheelOnly = true;
 
@@ -79,7 +83,10 @@
   users.users."master" = {
     isNormalUser = true;
     description = "master";
-    extraGroups = [ "networkmanager" "wheel" ];
+    extraGroups = [
+      "networkmanager"
+      "wheel"
+    ];
   };
 
   users.users."nixos" = {
