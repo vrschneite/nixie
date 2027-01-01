@@ -1,7 +1,9 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 {
   imports = [
     /etc/nixos/hardware-configuration.nix
+    ./users.nix
+    ./networking.nix
     ./packages.nix
     ./virt.nix
   ];
@@ -32,9 +34,6 @@
     "flakes"
   ];
 
-  networking.hostName = "station"; # Define your hostname.
-  networking.networkmanager.enable = true;
-
   # Security
   security.sudo.execWheelOnly = true;
 
@@ -45,15 +44,15 @@
   i18n.defaultLocale = "en_US.UTF-8";
 
   i18n.extraLocaleSettings = {
-    LC_ADDRESS = "ru_RU.UTF-8";
-    LC_IDENTIFICATION = "ru_RU.UTF-8";
-    LC_MEASUREMENT = "ru_RU.UTF-8";
-    LC_MONETARY = "ru_RU.UTF-8";
-    LC_NAME = "ru_RU.UTF-8";
-    LC_NUMERIC = "ru_RU.UTF-8";
-    LC_PAPER = "ru_RU.UTF-8";
-    LC_TELEPHONE = "ru_RU.UTF-8";
-    LC_TIME = "ru_RU.UTF-8";
+    LC_ADDRESS = "en_US.UTF-8";
+    LC_IDENTIFICATION = "en_US.UTF-8";
+    LC_MEASUREMENT = "en_US.UTF-8";
+    LC_MONETARY = "en_US.UTF-8";
+    LC_NAME = "en_US.UTF-8";
+    LC_NUMERIC = "en_US.UTF-8";
+    LC_PAPER = "en_US.UTF-8";
+    LC_TELEPHONE = "en_US.UTF-8";
+    LC_TIME = "en_US.UTF-8";
   };
 
   # Enable the X11 windowing system.
@@ -79,27 +78,7 @@
     pulse.enable = true;
   };
 
-  # Users
-  users.users."master" = {
-    isNormalUser = true;
-    description = "master";
-    extraGroups = [
-      "networkmanager"
-      "wheel"
-    ];
-  };
-
-  users.users."nixos" = {
-    isNormalUser = true;
-    initialPassword = "nixin";
-    description = "nixos";
-    extraGroups = [ "networkmanager" ];
-  };
-
-  networking.firewall.allowedTCPPorts = [ 53317 ];
-  networking.firewall.allowedUDPPorts = [ 53317 ];
   # Do NOT change this value unless you have manually inspected all the changes it would make to your configuration,
   # and migrated your data accordingly.
   system.stateVersion = "26.11"; # Did you read the comment?
-
 }
