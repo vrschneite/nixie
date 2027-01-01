@@ -9,8 +9,8 @@ in
     lfs.enable = true;
     settings = {
       user = {
-        name = config.p1.name;
-        email = config.p1.email;
+        name = config.contrib_main.name;
+        email = config.contrib_main.email;
       };
       init = {
         defaultBranch = "main";
@@ -18,17 +18,31 @@ in
     };
     includes = [
       {
-        condition = "gitdir:~/projects/gh/**";
+        condition = "gitdir:~/projects/main/**";
         contents.user = {
-          name = config.p1.name;
-          email = config.p1.email;
+          name = config.contrib_main.name;
+          email = config.contrib_main.email;
         };
       }
       {
-        condition = "gitdir:~/projects/gl/**";
+        condition = "gitdir:~/projects/contrib/**";
         contents.user = {
-          name = config.p2.name;
-          email = config.p2.email;
+          name = config.contrib.name;
+          email = config.contrib.email;
+        };
+      }
+      {
+        condition = "gitdir:~/projects/personal/**";
+        contents.user = {
+          name = config.personal.name;
+          email = config.personal.email;
+        };
+      }
+      {
+        condition = "gitdir:~/dotfiles/**";
+        contents.user = {
+          name = config.contrib_main.name;
+          email = config.contrib_main.email;
         };
       }
     ];
@@ -44,17 +58,17 @@ in
         ServerAliveInterval = 60;
         IdentitiesOnly = true;
       };
-      "${config.default.provider}" = {
+      "${config.personal.provider}" = {
         User = "git";
-        IdentityFile = "~/.ssh/default";
+        IdentityFile = "~/.ssh/personal";
       };
-      "${config.p1.provider}" = {
+      "${config.contrib_main.provider}" = {
         User = "git";
-        IdentityFile = "~/.ssh/gh";
+        IdentityFile = "~/.ssh/contrib_main";
       };
-      "${config.p2.provider}" = {
+      "${config.contrib.provider}" = {
         User = "git";
-        IdentityFile = "~/.ssh/gl";
+        IdentityFile = "~/.ssh/contrib";
       };
       "vm-g-nixos-super" = {
         HostName = "localhost";
